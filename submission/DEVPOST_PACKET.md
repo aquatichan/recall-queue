@@ -254,7 +254,7 @@ All screenshots were captured from the production build with `scripts/capture.mj
 | Unit/integration tests | **102 passed** in 6 files (`proof` 12, `queue` 35, `csv` 8, `session` 7, `ProofPages` 17, `TodayQueuePage` 23) |
 | Browser QA | **122 / 122** checks passed, 0 console errors (`docs/qa/browser-qa-results.json`; sample export `docs/qa/sample-export.csv`) |
 | Typecheck | `npx tsc --noEmit` clean |
-| Production build | `npm run build` succeeds — JS 353,385 B (104,803 B gzip), CSS 53,082 B (10,006 B gzip), 33 local woff2 subsets, `dist/` 908 KB on disk |
+| Production build | `npm run build` succeeds — JS 353,610 B (104,892 B gzip), CSS 53,082 B (10,006 B gzip), 33 local woff2 subsets, `dist/` 908 KB on disk |
 | QA log | [`docs/QA_LOG.md`](../docs/QA_LOG.md) — 8 passes, 17 issues found and fixed with retests, gaps stated |
 | Claim audit | [`docs/CLAIM_AUDIT.md`](../docs/CLAIM_AUDIT.md) — number trace, forbidden-claim check, asset audit, adversarial self-audit |
 

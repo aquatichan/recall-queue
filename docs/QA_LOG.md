@@ -6,7 +6,7 @@ Date: December 26–27, 2026 (America/Chicago). Verified against the production 
 | --- | --- | --- |
 | Typecheck | `npx tsc --noEmit` | PASS |
 | Unit + integration tests | `npx vitest run` | **102 passed** in 6 files (`proof` 12, `queue` 35, `csv` 8, `session` 7, `ProofPages` 17, `TodayQueuePage` 23) |
-| Production build | `npm run build` | PASS — JS 353,385 B (104,803 B gzip), CSS 53,082 B (10,006 B gzip), 33 local woff2 subsets, `dist/` 908 KB |
+| Production build | `npm run build` | PASS — JS 353,610 B (104,892 B gzip), CSS 53,082 B (10,006 B gzip), 33 local woff2 subsets, `dist/` 908 KB |
 | Browser QA | `node scripts/browser-qa.mjs` | **122 / 122 checks passed**, 0 console errors (`docs/qa/browser-qa-results.json`, run 2026-12-27T04:52:52Z) |
 | Screenshot capture | `node scripts/capture.mjs` | PASS — 15 screenshots in `submission/screenshots/`, 0 console issues |
 | GIF | `node scripts/make-gif.mjs` | PASS — `submission/demo-queue.gif`, 1100×744, 147 frames, 14.7 s, ~828 KB, loops |
