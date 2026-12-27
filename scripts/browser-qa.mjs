@@ -125,6 +125,11 @@ const firstFocus = await page.evaluate(() => ({
   width: getComputedStyle(document.activeElement).outlineWidth,
 }));
 check('first Tab lands on skip link with visible focus', firstFocus.text === 'Skip to main content' && firstFocus.outline !== 'none' && parseFloat(firstFocus.width) >= 2, JSON.stringify(firstFocus));
+const beforeSkip = await page.evaluate(() => ({ hash: location.hash, h1: document.querySelector('h1')?.textContent ?? '' }));
+await page.keyboard.press('Enter');
+await settle(page, 120);
+const afterSkip = await page.evaluate(() => ({ hash: location.hash, h1: document.querySelector('h1')?.textContent ?? '', active: document.activeElement?.id }));
+check('Enter on skip link focuses main without changing the route', afterSkip.active === 'main-content' && afterSkip.hash === beforeSkip.hash && afterSkip.h1 === beforeSkip.h1, JSON.stringify({ beforeSkip, afterSkip }));
 
 // Tab until the listbox has focus.
 let reachedListbox = false;
@@ -158,6 +163,12 @@ check('active row stays in viewport while arrowing', Boolean(listboxBox && detai
 await page.keyboard.press('Home');
 await settle(page, 80);
 check('Home returns to rank 1 (Infusion pumps)', (await page.locator('#notice-detail-title').textContent()) === 'Infusion pumps');
+const scrollBeforeSpace = await page.evaluate(() => window.scrollY);
+await page.keyboard.press('Space');
+await settle(page, 250);
+const scrollAfterSpace = await page.evaluate(() => window.scrollY);
+const liveAfterSpace = await page.locator('[role="status"]').textContent();
+check('Space on the listbox confirms the active notice without scrolling the page', Math.abs(scrollAfterSpace - scrollBeforeSpace) < 4 && /Rank 1 of 12: DEMO-04/.test(liveAfterSpace ?? ''), JSON.stringify({ scrollBeforeSpace, scrollAfterSpace, liveAfterSpace }));
 
 // Activate a filter by keyboard only: tab order reaches the search input.
 await page.locator('#queue-search').focus();
@@ -174,6 +185,21 @@ check('select filter changes by keyboard', statusValue === 'unreviewed', statusV
 
 // Overflow checks for focused elements at desktop.
 current = 'hero + detail interactions';
+await goto(page, '/');
+// Both hero calls to action do what they say.
+await page.getByRole('button', { name: 'Open the top notice' }).click();
+await settle(page, 350);
+const topCta = await page.evaluate(() => ({
+  active: document.activeElement?.id,
+  title: document.getElementById('notice-detail-title')?.textContent,
+  selected: document.querySelector('[role="option"][aria-selected="true"]')?.id,
+}));
+check('"Open the top notice" opens rank 1 and moves focus to the why-flagged heading', topCta.title === 'Infusion pumps' && topCta.active === 'notice-detail-title' && topCta.selected === 'queue-option-DEMO-04', JSON.stringify(topCta));
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.getByRole('link', { name: 'See the held-back test' }).click();
+await settle(page, 250);
+const testCta = await page.evaluate(() => ({ hash: location.hash, h1: document.querySelector('h1')?.textContent ?? '' }));
+check('"See the held-back test" opens The Test with the exact headline claim', testCta.hash === '#/test' && testCta.h1 === "Reading the notice misses 22% fewer dangerous recalls than going by product type, about a month before FDA's grade.", JSON.stringify(testCta));
 await goto(page, '/');
 await page.getByRole('button', { name: 'Arrival order' }).click();
 check('hero toggle -> arrival order shows 12 slots', (await page.locator('.arrival-grid > li').count()) === 12);
@@ -334,6 +360,34 @@ check('404 card navigates back to the queue', (await page.locator('#home-title')
 await goto(page, '/test');
 check('Finding 1 table has 3 method rows', (await page.locator('table').first().locator('tbody tr').count()) === 3);
 check('Test page shows 269 and 1,523 workload cells', (await page.locator('.waffle__cell.is-flagged').count()) === 15 && (await page.locator('.waffle__cell').count()) === 100);
+
+// Skip link on every route: Enter moves focus to main and never triggers the 404.
+current = 'skip link';
+for (const hash of ['/', '/test', '/ablation', '/workflow']) {
+  await goto(page, hash);
+  // Reload so focus starts at the top of a fresh document (hash-only navigation keeps prior focus).
+  await page.reload({ waitUntil: 'networkidle' });
+  await settle(page, 120);
+  await page.keyboard.press('Tab');
+  const before = await page.evaluate(() => ({
+    hash: location.hash,
+    h1: document.querySelector('h1')?.textContent ?? '',
+    active: document.activeElement?.textContent?.trim(),
+  }));
+  await page.keyboard.press('Enter');
+  await settle(page, 120);
+  const after = await page.evaluate(() => ({
+    hash: location.hash,
+    h1: document.querySelector('h1')?.textContent ?? '',
+    active: document.activeElement?.id,
+    notFound: document.querySelector('#notfound-title') !== null,
+  }));
+  check(
+    `skip link Enter on ${hash} focuses main and keeps the route`,
+    before.active === 'Skip to main content' && before.h1.length > 0 && after.active === 'main-content' && after.hash === before.hash && after.h1 === before.h1 && !after.notFound,
+    JSON.stringify({ before, after }),
+  );
+}
 
 await page.context().close();
 

@@ -66,6 +66,13 @@ export function QueueList({ notices, selectedId, statuses, onSelect, focusToken 
       case 'PageUp':
         next = Math.max(0, start - 5);
         break;
+      case 'Enter':
+      case ' ':
+        // Selection follows focus, so Enter/Space confirm the current notice
+        // (re-announcing its open why-flagged card) instead of scrolling the page.
+        event.preventDefault();
+        if (activeId) onSelect(activeId, 'keyboard');
+        return;
       default:
         return;
     }

@@ -100,7 +100,19 @@ export function SiteFooter() {
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="site">
-      <a className="skip-link" href="#main-content">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          // HashRouter owns the URL hash, so a plain in-page anchor would navigate to a 404.
+          // Move focus and scroll directly instead.
+          event.preventDefault();
+          const main = document.getElementById('main-content');
+          if (!main) return;
+          main.focus({ preventScroll: true });
+          main.scrollIntoView?.({ block: 'start' });
+        }}
+      >
         Skip to main content
       </a>
       <SiteHeader />

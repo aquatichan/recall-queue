@@ -19,7 +19,7 @@
 | **Thumbnail** | `submission/thumbnail.png` — 1536×1024 |
 | **GIF** | `submission/demo-queue.gif` — 1100×744, ~828 KB, loops |
 | **Screenshots** | 15 files in `submission/screenshots/` (see §6) |
-| **Tests at freeze** | 101 unit/integration tests in 6 files passed; 114/114 browser checks passed; `tsc --noEmit` clean; production build succeeds |
+| **Tests at freeze** | 102 unit/integration tests in 6 files passed; 122/122 browser checks passed; `tsc --noEmit` clean; production build succeeds |
 | **Event / deadline** | Deadline December 27, 2026, 11:00 am America/Chicago; packet frozen the night of December 26 |
 
 ---
@@ -51,7 +51,7 @@ The queue ships with **12 clearly labeled illustrative demo notices** written to
 
 **Frontend.** Vite 8, React 19, TypeScript 5.9, React Router 7 with `HashRouter` and `base: './'`, so the built `dist/` runs from any static host without rewrites. No state library; the queue logic lives in pure modules (`src/lib/queue.ts`, `proof.ts`, `csv.ts`, `session.ts`) that the components and tests share. Review state, filters, and selection persist in `sessionStorage` under `recall-queue-session-v1`; a corrupted record is ignored. CSV is generated in the browser as a Blob download with 19 columns and a note that the weights are illustrative.
 
-**Accessibility.** The queue is an `aria-activedescendant` listbox operable with Arrows, Home, End, PageUp/PageDown, Enter, and Space. Focus moves to the selected notice's heading, to the list when the active notice leaves view, and to the empty-state heading when the view empties; each change is announced in a polite live region. Every chart has a title that states the takeaway, axis labels with units, direct labels, an adjacent data table or text equivalent, and a caption naming the denominator. Colors keep fixed roles across pages (teal blend, slate counting, bronze product-type history, red Class I) and never carry meaning alone. `prefers-reduced-motion` disables transitions. On phones, wide evidence tables scroll inside a focusable, labeled region with a visible hint.
+**Accessibility.** The queue is an `aria-activedescendant` listbox operable with Arrows, Home, End, PageUp/PageDown, Enter, and Space (Enter/Space confirm the active notice without scrolling). A skip link moves focus to the main content without changing the hash route. Focus moves to the selected notice's heading when opened from the hero tray, to the list when the active notice leaves view, and to the empty-state heading when the view empties; each change is announced in a polite live region. Every chart has a title that states the takeaway, axis labels with units, direct labels, an adjacent data table or text equivalent, and a caption naming the denominator. Colors keep fixed roles across pages (teal blend, slate counting, bronze product-type history, red Class I) and never carry meaning alone. `prefers-reduced-motion` disables transitions. On phones, wide evidence tables scroll inside a focusable, labeled region with a visible hint.
 
 **Design.** A "morning-desk bulletin" system: paper `#f3efe6`, surface `#fbf9f4`, ink `#16191d`, danger `#b3261e`, teal, slate, bronze. Newsreader for headlines, Public Sans for interface text, IBM Plex Mono for labels, all bundled locally through `@fontsource`. Squared corners, hairline rules, no drop shadows, no decorative gradients, no dashboard-card grid. Each route has its own job and layout.
 
@@ -83,7 +83,7 @@ Only features that exist and were checked in the browser or tests:
 5. **Hero tray toggle** — "Queue order / Arrival order" shows the same 12 demo slips; the two Class I notices sit at arrival positions 4 and 7 and move to ranks 1–2 in queue order. Clicking a priority ticket opens it, clearing filters if needed.
 6. **CSV export** — downloads the current view (12 or filtered) as `recall-queue-illustrative-YYYY-MM-DD.csv` with 19 columns including rank, scores, word-count triggers, days before grade, status, reasons, uncertainty, recommended next step, and `ILLUSTRATIVE - not a real recall notice` on every row.
 7. **Deep links** — `#/?notice=DEMO-09` opens a specific notice; unknown IDs fall back cleanly; hash routes work from static hosting.
-8. **The Test** — three-method missed chart (full bars = 217 Class I), margin interval plot, 32-day median strip, top-15% waffle grid (each cell 1% of 1,792), three data tables with captions and notes, and a two-column "establishes / does not establish" panel.
+8. **The Test** — three-method missed chart (full bars = 217 Class I), margin interval plot, 32-day median strip, top-15% waffle grid (each cell 1% of 1,792), two data tables with captions and notes, and a two-column "establishes / does not establish" panel (the Ablation page carries a third table).
 9. **The Ablation** — 94 vs 90 chart and table, the CI-crosses-zero note, and three cards: what holds up, what does not, what the blend still adds.
 10. **Workflow & Limits** — five-step morning routine, drafted mechanism chain, five plain limits, six prospective-validation steps, the openFDA credit card, and a "What Recall Queue is not" list.
 11. **Designed 404** — any unknown hash shows a Not found view with routes back to the queue and the test.
@@ -101,7 +101,7 @@ Only features that exist and were checked in the browser or tests:
 - **A clean, honest margin with every guardrail visible:** 22.4% fewer Class I recalls missed than product-type history (90 vs 116 of 217, CI 12.0–33.6%), shown with denominator, baseline, interval plot, and "ours first" ordering on one page.
 - **An ablation that costs us the easy pitch and earns trust instead:** 94 vs 90, 4.3% fewer, CI crossing zero, given its own route and its own card titled "What does not hold up."
 - **A decision surface, not a dashboard:** ranked listbox, why-flagged card with phrase-level text explanations, review states that persist, live counts, deep links, and a real 19-column CSV export.
-- **Proof that survives scrutiny:** 101 tests and 114 browser checks at freeze, including exact-value assertions for every verified figure and regression tests for the bugs found in QA.
+- **Proof that survives scrutiny:** 102 tests and 122 browser checks at freeze, including exact-value assertions for every verified figure and regression tests for the bugs found in QA.
 - **A prebuilt submission package:** 15 screenshots, a captioned looping GIF captured from the live build, a 1536×1024 flat poster thumbnail with only allowed text, a timed video script, a QA log, and a claim audit.
 
 ### What we learned
@@ -136,7 +136,7 @@ Only features that exist and were checked in the browser or tests:
   - **AARON — OPEN ITEM:** the exact Hugging Face dataset URL/handle was not present in this workspace. Confirm it from the project record and insert it here before publishing. Do not guess.
 - **Evaluation result:** the verified held-back aggregate result recorded in `docs/FACT_CARD.md` (1,792 held-back notices; 217 Class I; 90 / 94 / 116; 22.4%, CI 12.0–33.6%; 4.3%, CI crosses zero; median 32 days).
 - **Fonts (SIL Open Font License 1.1, bundled via `@fontsource`):** Newsreader (Production Type), Public Sans (U.S. Web Design System / Libre Franklin derivative), IBM Plex Mono (IBM).
-- **Open-source software (MIT unless noted):** React 19, React DOM, React Router 7, Vite 8, TypeScript 5.9, Vitest 5, Testing Library (`@testing-library/react`, `jest-dom`, `user-event`), jsdom, playwright-core (Apache-2.0).
+- **Open-source software:** React 19, React DOM, React Router 7, Vite 8, Vitest 5, Testing Library (`@testing-library/react`, `jest-dom`, `user-event`), and jsdom (MIT); TypeScript 5.9 and playwright-core (Apache-2.0).
 - **Icons, images, audio:** none from third parties. The wordmark, queue slips, stamps, and charts are drawn in HTML/CSS/SVG in this repository. No stock photography, no patient imagery.
 - **Repository license:** none chosen yet — **AARON** to decide before publishing.
 
@@ -197,7 +197,7 @@ All screenshots were captured from the production build with `scripts/capture.mj
 | `screenshots/02b-hero-arrival-order.png` | 1440×900 | **Hero panel in Arrival order.** The same 12 demo slips: both Class I notices sit at arrival positions 4 and 7 before queue order pulls them to ranks 1–2. | "What it does" or "Inspiration" |
 | `screenshots/03-queue-empty-state-desktop.png` | 1440×900 | **Designed empty state.** A search with no matches names what is missing and offers one-click recovery to the full illustrative queue. | "Features" |
 | `screenshots/04-the-test-desktop.png` | 1440×900 | **The Test.** Missed Class I recalls by method: blend 90, word counting alone 94, product-type history 116, each out of 217 Class I recalls in 1,792 held-back 2025–26 notices. | "The proof" |
-| `screenshots/04b-the-test-full.png` | 1440×4255 | **Full Test page.** Interval plot (22.4% fewer, CI 12.0–33.6%), 32-day median warning strip, top-15% workload grid (269 flagged, 1,523 not), three data tables, and what the test does and does not establish. | "The proof" |
+| `screenshots/04b-the-test-full.png` | 1440×4255 | **Full Test page.** Interval plot (22.4% fewer, CI 12.0–33.6%), 32-day median warning strip, top-15% workload grid (269 flagged, 1,523 not), two data tables, and what the test does and does not establish. | "The proof" |
 | `screenshots/05-the-ablation-desktop.png` | 1440×900 | **The Ablation.** Word counting alone missed 94 vs the blend's 90 — 4.3% fewer with a confidence interval that crosses zero. | "What we learned" |
 | `screenshots/05b-the-ablation-full.png` | 1440×2727 | **Full Ablation page.** The narrow comparison table, "What holds up," "What does not hold up: 'The reader beats word counting'," and "What the blend still adds." | "What we learned" |
 | `screenshots/06-workflow-limits-desktop.png` | 1440×900 | **Workflow & Limits.** A person reviews the queue; the limits are written down. | "Limitations" |
@@ -251,21 +251,21 @@ All screenshots were captured from the production build with `scripts/capture.mj
 
 | Item | Result |
 | --- | --- |
-| Unit/integration tests | **101 passed** in 6 files (`proof` 12, `queue` 35, `csv` 8, `session` 7, `ProofPages` 16, `TodayQueuePage` 23) |
-| Browser QA | **114 / 114** checks passed, 0 console errors (`docs/qa/browser-qa-results.json`; sample export `docs/qa/sample-export.csv`) |
+| Unit/integration tests | **102 passed** in 6 files (`proof` 12, `queue` 35, `csv` 8, `session` 7, `ProofPages` 17, `TodayQueuePage` 23) |
+| Browser QA | **122 / 122** checks passed, 0 console errors (`docs/qa/browser-qa-results.json`; sample export `docs/qa/sample-export.csv`) |
 | Typecheck | `npx tsc --noEmit` clean |
-| Production build | `npm run build` succeeds — JS 353,385 B (104,803 B gzip), CSS 53,082 B (10,006 B gzip), 36 local woff2 subsets, `dist/` 908 KB on disk |
-| QA log | [`docs/QA_LOG.md`](../docs/QA_LOG.md) — 8 passes, 12 issues found and fixed with retests, gaps stated |
+| Production build | `npm run build` succeeds — JS 353,385 B (104,803 B gzip), CSS 53,082 B (10,006 B gzip), 33 local woff2 subsets, `dist/` 908 KB on disk |
+| QA log | [`docs/QA_LOG.md`](../docs/QA_LOG.md) — 8 passes, 17 issues found and fixed with retests, gaps stated |
 | Claim audit | [`docs/CLAIM_AUDIT.md`](../docs/CLAIM_AUDIT.md) — number trace, forbidden-claim check, asset audit, adversarial self-audit |
 
 **Reproduce:**
 
 ```bash
 npm install
-npm test            # 101 tests
+npm test            # 102 tests
 npm run build       # tsc --noEmit && vite build
 npm run preview     # http://127.0.0.1:4283  (terminal 1)
-npm run qa:browser  # 114 browser checks     (terminal 2, needs preview running)
+npm run qa:browser  # 122 browser checks     (terminal 2, needs preview running)
 ```
 
 ---
@@ -302,8 +302,8 @@ npm run qa:browser  # 114 browser checks     (terminal 2, needs preview running)
 | 12 illustrative notices labeled at point of use (UI, CSV, GIF, README, packet) | DONE |
 | Keyboard/a11y pass + reduced motion + 375/390 mobile | DONE |
 | Empty, completed, persistence, corrupt-session, deep-link states | DONE |
-| 101 tests passing; typecheck clean; production build succeeds | DONE |
-| 114/114 browser checks | DONE |
+| 102 tests passing; typecheck clean; production build succeeds | DONE |
+| 122/122 browser checks | DONE |
 | 15 screenshots in `submission/screenshots/` | DONE |
 | `submission/thumbnail.png` (1536×1024, allowed text only) | DONE — Aaron to view |
 | `submission/demo-queue.gif` (captioned, looping) | DONE — Aaron to view |
@@ -313,7 +313,7 @@ npm run qa:browser  # 114 browser checks     (terminal 2, needs preview running)
 | QA log (`docs/QA_LOG.md`) | DONE |
 | Claim / number audit (`docs/CLAIM_AUDIT.md`) | DONE |
 | Adversarial self-audit | DONE (in claim audit §6) |
-| Independent audit pass (`freebuff-auditor`) and fixes | DONE — see §10 |
+| Independent audit pass (`freebuff-auditor`) and fixes | DONE — see §11 |
 | Local git commits (no AI trailers, no push) | DONE |
 | Exact Hugging Face dataset URL in credits | **BLOCKED — AARON:** not in workspace; confirm from project record |
 | Live demo deployed and verified | **BLOCKED — AARON:** needs host account |
@@ -323,8 +323,45 @@ npm run qa:browser  # 114 browser checks     (terminal 2, needs preview running)
 
 ---
 
-## 10. Independent audit record
+## 10. Claim-audit checklist (inline)
 
-See the end of this section for the one `freebuff-auditor` pass, its findings, and the fixes made. (Filled in after the audit.)
+Full trace: [`docs/CLAIM_AUDIT.md`](../docs/CLAIM_AUDIT.md).
 
-- Auditor findings: _pending at time of drafting; updated below after the single audit pass._
+- [x] Every verified number traced to `docs/FACT_CARD.md`, transparent arithmetic, or a counted asset (audit §1–2)
+- [x] Exact headline claim used, not strengthened; "ours first" ordering with "lower is better" stated
+- [x] Percentages name their baseline in the same sentence or visual label; denominators shown (217 of 1,792)
+- [x] Confidence intervals shown for both comparisons; 4.3% comparison states that its CI crosses zero
+- [x] Ablation disclosed: word counting alone missed 94 vs the blend's 90
+- [x] Edited notice text disclosed (The Test Finding 3, Workflow & Limits limit 1)
+- [x] No early-alert comparison disclosed (The Test, The Ablation, Workflow & Limits, packet)
+- [x] Illustrative labels at the point of use in the UI, CSV, GIF, README, and packet; no invented real recalls, manufacturers, dates, or outcomes
+- [x] No "AI beats word counting"; no AI claim for a rule-based demo; no fake FDA seal, logo, endorsement, or government branding
+- [x] No patient-harm imagery or fear marketing; human oversight stated in the footer, the queue, Workflow & Limits, and the packet
+- [x] No deployment, clinical/field validation, user-testing, partnership, or sponsor claims
+- [x] Thumbnail text transcribed from the rendered file and diffed against the allowed list; baseline named in the caption and alt text
+- [x] GIF captions match the frames and the live site's behavior; illustrative label present
+- [x] Screenshot captions match the captured states (15 files)
+- [x] No secrets, API keys, environment values, or personal data in the repo, build, screenshots, or logs
+- [ ] **Open (AARON):** insert the exact Hugging Face dataset URL in Sources (§2) before publishing
+- [ ] **Open (AARON):** add the live URL after deploying and click through the five views
+- [ ] **Open (AARON):** add the video URL if the event requires a video
+
+---
+
+## 11. Independent audit record
+
+One `freebuff-auditor` pass ran on the completed entry and then was not repeated. Scores before fixes: **SPEC 8.0, DESIGN 7.5, CORRECTNESS 7.0, QUALITY 6.5**. It re-ran the test suite, build, and browser QA, exercised the preview with Playwright (keyboard, skip link, listbox keys, CSV download, overflow sweeps at 320/375/390/768/1024/1280/1440, contrast spot checks at 6.71–8.82:1, network requests), and reviewed the packet and assets.
+
+**Real defects found and fixed by the builder:**
+
+1. **Skip link changed the hash route and sent keyboard users to the 404 page.** It now prevents the default hash change, focuses `#main-content`, and scrolls to it. Covered by 4 new browser checks (Tab then Enter on `/`, `/test`, `/ablation`, `/workflow`) and a unit test.
+2. **Space on the queue listbox scrolled the page about 860px and did nothing.** Enter/Space now confirm the active notice and re-announce it without scrolling; covered by a new browser check.
+3. **Meta description paraphrased the headline** ("missed 22% fewer"). Corrected to the approved "misses 22% fewer…" and rebuilt.
+4. **Documentation overstated several checks and facts** (skip-link target, both CTAs, Enter/Space, Previous/Next wrapping, "Reset review" label, 33 vs 36 bundled font files, two vs three tables on The Test, license attributions, gradient location, unused `FACT_REMINDER` export, duplicated not-missed arithmetic). Everything was corrected, the missing browser checks for both hero CTAs and skip link were added, the unused export was removed, and duplicated arithmetic now uses `notMissed()` and `PROOF.fewerMissedVsHistory`.
+5. **Packet lacked an inline claim-audit checklist and a completed audit section.** Added as §10 and §11.
+
+**Audit suggestions not taken at freeze** (design refactors with regression risk and no user-visible defect): extracting a shared `DataTable` component, a single focus-intent hook, and CSS consolidation.
+
+**Audit-confirmed good:** claims and number hygiene in the product (all numbers read from `facts.ts`, no forbidden claims), thumbnail text (exactly the five allowed strings), GIF frames and captions, illustrative labeling at the point of use, assets and dimensions, CSV export contents, local commit history, and the blocked-deploy notes.
+
+**Re-verification after fixes:** `tsc --noEmit` clean; **102 tests passed** in 6 files; production build succeeds; **122/122 browser checks passed**; 0 console errors. The fixes change no visible pixels, so the 15 screenshots, thumbnail, and GIF remain current.

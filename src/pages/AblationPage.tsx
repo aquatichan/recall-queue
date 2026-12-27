@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MissedBarChart } from '../components/Charts';
 import { FACTS } from '../data/facts';
-import { MISSED_METHOD_ROWS, PROOF } from '../lib/proof';
+import { MISSED_METHOD_ROWS, PROOF, notMissed } from '../lib/proof';
 
 export function AblationPage() {
   const classI = FACTS.evaluation.classICount;
@@ -108,7 +108,7 @@ export function AblationPage() {
                       <span className="data-table__sub">Notice reader + word counting + past rates</span>
                     </th>
                     <td>{blend}</td>
-                    <td>{classI - blend}</td>
+                    <td>{notMissed(blend)}</td>
                     <td>{classI}</td>
                     <td>Ours: {PROOF.fewerMissedVsCounting} fewer missed; CI crosses zero.</td>
                   </tr>
@@ -118,7 +118,7 @@ export function AblationPage() {
                       <span className="data-table__sub">Warning and outcome words only</span>
                     </th>
                     <td>{counting}</td>
-                    <td>{classI - counting}</td>
+                    <td>{notMissed(counting)}</td>
                     <td>{classI}</td>
                     <td>
                       {PROOF.fewerMissedVsCounting} more missed (
@@ -151,7 +151,7 @@ export function AblationPage() {
               <p className="mono-label">What holds up</p>
               <h3>The margin over product-type history</h3>
               <p>
-                Against the best simple rule, the blend missed {history - blend} fewer Class I
+                Against the best simple rule, the blend missed {PROOF.fewerMissedVsHistory} fewer Class I
                 recalls: {blend} vs {history} of {classI}. That is{' '}
                 {PROOF.blendVsHistoryPercentFewer.toFixed(1)}% fewer missed, with a confidence
                 interval of {PROOF.ciText} that stays above zero.

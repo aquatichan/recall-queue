@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderAt, pageText, textOf } from '../test/renderApp';
 import { FACTS } from '../data/facts';
 
@@ -290,6 +291,21 @@ describe('Shared layout, 404, and claim hygiene', () => {
         'It does not replace clinical judgment, regulatory review, or hospital recall procedure.',
       );
     }
+  });
+
+  it('skip link moves focus to main content without changing the route', async () => {
+    const user = userEvent.setup();
+    renderAt('/test');
+    const skip = screen.getByRole('link', { name: 'Skip to main content' });
+    await user.click(skip);
+    expect(document.activeElement).toBe(document.getElementById('main-content'));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(FACTS.headlineClaim);
+    cleanup();
+    // The skip link must disappear again on the 404 route too (no hash navigation).
+    renderAt('/missing');
+    await user.click(screen.getByRole('link', { name: 'Skip to main content' }));
+    expect(document.activeElement).toBe(document.getElementById('main-content'));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('This page is not on the morning list.');
   });
 
   it('labels charts, names controls, and hides decorative SVGs on the proof pages', () => {

@@ -14,13 +14,13 @@ Audit date: December 26–27, 2026. Scope: everything a judge can see or read �
 
 | Fact (fact card) | Value | Where it appears |
 | --- | --- | --- |
-| Evaluation set | 1,792 held-back 2025–26 device recalls | Hero subhead, The Test (every finding, tables, chart captions, waffle grid), The Ablation (scope box), Workflow & Limits (mechanism, limits L3, credit card), CSV note (no), README, packet, footer |
+| Evaluation set | 1,792 held-back 2025–26 device recalls | Hero subhead, The Test (every finding, tables, chart captions, waffle grid), The Ablation (scope box), Workflow & Limits (mechanism, limits, credit card), CSV `source_note` on every row, README, packet, footer |
 | Dangerous subset | 217 Class I recalls | Hero subhead, The Test (title, bars, tables, interval plot, waffle caption), The Ablation, Workflow & Limits, GIF frame 1 caption, packet |
 | Queue rule | top 15% flagged for priority review | Hero, queue section label ("Queue rule: top 15% flagged for priority review"), demo quota (2 of 12), The Test Finding 4 (269 flagged, 1,523 not flagged), The Ablation, Workflow & Limits, packet |
 | Blend missed | 90 | Hero "90 vs 116", detail score cards (demo only), The Test, The Ablation, Workflow & Limits, thumbnail, GIF, README, packet |
 | Product-type history missed (best simple rule) | 116 | Same as above; always the named baseline |
 | Blend vs product-type history | 22.4% fewer; CI 12.0–33.6% | Hero subhead, The Test (Findings 1–2, tables, plot annotation "22.4% fewer missed / CI 12.0–33.6%"), The Ablation ("What holds up"), Workflow & Limits, README, packet |
-| Headline rounding | "22% fewer" | Headline claim (exact allowed wording) in `facts.ts`; The Test Finding 2 explains "22.4% rounds to 22%"; thumbnail; footer of The Ablation ("22% fewer" only in headline context); packet |
+| Headline rounding | "22% fewer" | Exact headline claim in `facts.ts`, rendered as the h1 and claim box on The Test and used in the page meta description; The Test Finding 2 explains that 22.4% rounds to 22%; thumbnail; README; packet |
 | Word counting alone missed | 94 | The Test (bars, tables), The Ablation (chart, tables, cards), Workflow & Limits (limit L4), README, packet |
 | Blend vs word counting alone | 4.3% fewer; CI crosses zero | The Test ("Narrower comparison" box + what it does not establish), The Ablation (every card), Workflow & Limits (limit L4), GIF (not mentioned), README, packet |
 | Timing | median 32 days before FDA's grade | Hero visual caption ("Verified median warning in the held-back test: 32 days before FDA's grade"), hero subhead ("about a month before"), detail card ("Verified median: 32 days"), The Test Finding 3 (strip + text), Workflow & Limits, thumbnail, packet |
@@ -39,27 +39,27 @@ Audit date: December 26–27, 2026. Scope: everything a judge can see or read �
 | 32-day window boundary | Demo filter: "32 or more days" keeps 5 notices, "Under 32 days" keeps 7 | Queue filter and tests (boundary at 32 inclusive in the upper bucket) |
 | 2 of 12 flagged | Top 15% of 12 = 1.8 → 2 (ceil) — demo quota only | Hero visual, queue section, README, packet |
 | 20.1% demo average past rate | Mean of the 12 demo past rates (arithmetic over fixtures, labeled "Demo queue average") | Why-flagged card |
-| 45% / 25% / 30%; 4-trigger cap | Illustrative demo blend weights and count cap | Queue section "How this demo scores" note, why-flagged card scoring rows, Workflow & Limits mechanism, CSV note, README, packet |
+| 45% / 25% / 30%; 4-trigger cap | Illustrative demo blend weights and count cap | Why-flagged card's "Illustrative demo weights…" note and "Demo blend score" rows, queue section subhead "Ranked by the demo blend", Workflow & Limits mechanism, README, packet |
 | 68.6 = 39.6 + 18.8 + 10.2 | Demo blend score decomposition for DEMO-04 | Why-flagged card, unit tests |
 | 41 / 27 / 35 / 38 / 33 days… | Demo lead-time values | Illustrative cards, GIF captions, tests; always marked illustrative |
-| 101 tests, 6 files, 114 browser checks, 15 screenshots, 36 woff2 subsets, build byte sizes | Counts measured from the build and test runs | README, QA log, packet |
+| 102 tests, 6 files, 122 browser checks, 15 screenshots, 33 woff2 subsets, build byte sizes | Counts measured from the build and test runs | README, QA log, packet |
 
 ## 3. Evidence labels — where each class of data is labeled
 
 | Data | Label in UI / assets |
 | --- | --- |
-| Verified held-back result | "Held-back test" / "verified" / "1,792 held-back 2025–26 notices" in hero subhead, The Test, The Ablation, Workflow & Limits, README, packet. The Test's status box: "Verified held-out result… aggregate only; not a live trial." |
-| Illustrative notices | `Illustrative` tag on every queue row, detail card, hero panel and ticket panel; "Illustrative demo notice." prefix on notice text; "Illustrative" column value in every CSV row; `ILLUSTRATIVE - not a real recall notice` in the CSV `evidence_label` column; footer "No real recall notices in the demo queue."; README; packet; GIF caption 1 ("The queue below is illustrative.") |
-| Demo scoring weights | "Illustrative weights" in Workflow & Limits; "How this demo scores" note in Today's Queue; scoring rows in the detail card state "demo blend"; CSV note column; README; packet |
+| Verified held-back result | "Held-back test" / "verified" / "1,792 held-back 2025–26 notices" in hero subhead, The Test, The Ablation, Workflow & Limits, README, packet. The Test's evidence note reads: "Real public data, held-out test, 1,792 notices, 2025–26. Results shown here are the verified aggregate values from the project record; row-level results are not in this workspace." Its Finding 3 boundary note adds "not a promise for any single notice" and "no early-alert comparison was run". |
+| Illustrative notices | `Illustrative` tag on the detail card, hero panel, and priority tickets; "· Illustrative" on every queue row and an ILLUSTRATIVE tag in the queue section head; the notice summary is captioned "Illustrative notice summary. Highlighted phrases are the counted warning words…"; `ILLUSTRATIVE - not a real recall notice` in every CSV row's `evidence_label` column and an illustrative-record sentence in `source_note`; footer "No real recall notices in the demo queue."; README; packet; GIF caption 1 ("The queue below is illustrative.") |
+| Demo scoring weights | "Illustrative demo weights: 45% notice read, 25% warning-word count, 30% past Class I rate…" note and "Demo blend score" rows in the why-flagged card; queue section subhead "Ranked by the demo blend"; illustrative weights described in Workflow & Limits; README; packet |
 | Demo lead times | "Lead time · Illustrative" in the detail card; "Demo lead times are illustrative." under the hero visual; "Illustrative" tag on cards; GIF captions call out demo days; README |
-| Median timing summary | "This is a median summary of the held-back test, not a prediction for any single notice. The workspace has no row-level timing file, so the full distribution is not plotted." (The Test Finding 3) |
+| Median timing summary | The Test Finding 3 boundary note: "**What this median does not say.** It is one summary of the held-back test, not a promise for any single notice. FDA notice text may have been edited after the recall… And no early-alert comparison was run…"; the strip is a median summary only, and no distribution is plotted |
 | No model is running | "The queue is deterministic arithmetic" in README; "Mechanism" section describes a recorded held-back test; no "AI" label anywhere in product copy. |
 
 ## 4. Forbidden claims and honesty boundaries
 
 | Rule | Status | Evidence |
 | --- | --- | --- |
-| Exact headline claim only, not strengthened | PASS | `FACTS.headlineClaim` is the exact sentence; used on the landing page footer area/packet; no stronger variant exists |
+| Exact headline claim only, not strengthened | PASS | `FACTS.headlineClaim` is the exact sentence; rendered on The Test (h1 and claim box) and in the `index.html` meta description; packet; no stronger variant exists |
 | Never claim "AI beats word counting" | PASS | Phrase appears only as a rejected claim: The Ablation card titled "What does not hold up" → "“The reader beats word counting”"; The Test "What it does not establish" |
 | Disclose counting nearly matched the blend | PASS | The Test narrower-comparison box, The Ablation full page, Workflow & Limits L4, README, packet |
 | Disclose post-recall text edits | PASS | The Test Finding 3 callout, Workflow & Limits L1, README, packet |
@@ -67,7 +67,7 @@ Audit date: December 26–27, 2026. Scope: everything a judge can see or read �
 | No fake FDA seal, logo, endorsement, or government branding | PASS | Wordmark is a custom three-bar queue mark; FDA is named only as the source of grades/notices and with "not endorsed by or affiliated with the FDA" (footer, Workflow credit card) |
 | No invented real recalls, manufacturers, dates, outcomes | PASS | 12 fixtures use generic categories (infusion pumps, ventilators, patient monitors, dialysis machines, syringe pumps, etc.) with `DEMO-xx` IDs and no manufacturer names, dates, or patient outcomes; text is prefixed "Illustrative demo notice." |
 | No patient-harm imagery or fear marketing | PASS | No imagery at all; muted danger color used for labels only |
-| No claim that the queue replaces clinical judgment / regulatory review | PASS | Hero subhead "A person makes the call"; Workflow & Limits "Human oversight is the design"; footer; packet |
+| No claim that the queue replaces clinical judgment / regulatory review | PASS | Footer: "A person makes the call." and "It does not replace clinical judgment, regulatory review, or hospital recall procedure. It prioritizes human review."; Workflow & Limits "Human oversight is the design."; hero lede "for your morning review"; packet |
 | No claim of deployment, field validation, user testing, partnerships, customer use | PASS | README and packet say "not deployed", "not field-tested", "no hospital staff have used it"; Workflow status box says "the workflow below is designed, not field-tested" |
 | Not a regulatory tool, not an FDA channel, no inventory/EHR integration, no patient data | PASS | Workflow & Limits "What Recall Queue is not"; footer "No patient data."; README |
 | No unverified sponsor use | PASS | No sponsor technologies are used or claimed |
@@ -82,7 +82,7 @@ Every hit was read in context:
 - `live` — "a live deployment would need…", "a live trial" (negated); no claim that anything is live.
 - `validated` — only in "not a validated clinical or prospective prediction tool".
 - `proven` — not used as a claim word in the app; the fact card's "verified" is used with its definition ("held-back test").
-- `AI` — no product claim; appears only in the README sentence "No model runs in this app" and in the packet's AI-use disclosure.
+- `AI` — no product claim or label in app copy; the README says "No model runs in this app" and the packet's AI-use disclosure describes the build tools. (The acronym appears only in file names such as CLAIM_AUDIT.)
 
 ## 5. Asset audit
 
@@ -157,4 +157,18 @@ Keyboard-operable listbox, focus management, live-region announcements, labeled 
 2. **Live URL** — deploy `dist/` and verify the five views, then replace the deploy-blocker note in the packet.
 3. **Repository URL** — publish the local repository if the event requires it, then add the link to the packet.
 4. **Packet read-through** — final approval of the packet, thumbnail, GIF, and video script.
-5. **Claims to refuse if asked to add later without evidence:** "AI beats word counting", any early-alert/FDA-alert comparison, hospital deployment or pilot claims, clinical or outcome claims, invented real recalls or manufacturers, sponsor integrations, GA/4-hour audience stats, or any percentage without its baseline.
+5. **Claims to refuse if asked to add later without evidence:** "AI beats word counting", any early-alert/FDA-alert comparison, hospital deployment or pilot claims, clinical or outcome claims, invented real recalls or manufacturers, sponsor integrations, attendance/audience stats, or any percentage without its baseline.
+
+## 8. Independent audit follow-up
+
+One `freebuff-auditor` pass ran on the completed entry (scores before fixes: SPEC 8.0, DESIGN 7.5, CORRECTNESS 7.0, QUALITY 6.5). It re-ran tests, build, browser QA, width sweeps (320–1440px, zero overflow), contrast spot checks (6.71–8.82:1), and reviewed the packet and assets. Real defects found and fixed by the builder:
+
+1. **Skip link changed the hash route and opened the 404 page.** Fixed with a `preventDefault` handler that focuses `#main-content`; covered by 4 new browser checks (Enter on the skip link on all four routes) and a unit test.
+2. **Space on the queue listbox scrolled the page.** Enter/Space now confirm the active notice without scrolling; covered by a new browser check.
+3. **Meta description paraphrased the headline** ("missed 22% fewer"). Corrected to the approved "misses 22% fewer…".
+4. **Documentation overstated several checks** (skip-link target, CTAs, Enter/Space, Previous/Next wrapping, "Reset review" label, 33 vs 36 font files, two vs three tables on The Test, license attributions, gradient location, unused `FACT_REMINDER` export, duplicated not-missed arithmetic). Everything was corrected, the missing browser checks were added, the unused export was removed, and duplicated arithmetic now uses `notMissed()` and `PROOF.fewerMissedVsHistory`.
+5. **Packet lacked an inline claim-audit checklist** and the audit record; both are now in `submission/DEVPOST_PACKET.md` §10–§11.
+
+Audit suggestions not taken at freeze (design refactors with regression risk and no user-visible defect): extracting a shared `DataTable` component, a single focus-intent hook, and CSS consolidation. Audit-confirmed good: claims/number hygiene in the product, thumbnail text (exactly the five allowed strings), GIF captions and frames, illustrative labeling at point of use, assets, local commit history, and honest blocked-deploy notes.
+
+After the fixes: `tsc --noEmit` clean, **102 tests passed**, build succeeds, **122/122 browser checks passed**, 0 console errors. The fixes change no visible pixels, so the 15 screenshots, thumbnail, and GIF remain current.

@@ -1,8 +1,8 @@
 {
   "base": "http://127.0.0.1:4283",
-  "ranAt": "2026-12-27T04:39:17.676Z",
-  "total": 114,
-  "passed": 114,
+  "ranAt": "2026-12-27T04:52:52.964Z",
+  "total": 122,
+  "passed": 122,
   "failed": 0,
   "consoleIssues": [],
   "results": [
@@ -170,6 +170,12 @@
     },
     {
       "section": "keyboard flow",
+      "name": "Enter on skip link focuses main without changing the route",
+      "pass": true,
+      "detail": "{\"beforeSkip\":{\"hash\":\"#/\",\"h1\":\"Which recalls do you act on today?\"},\"afterSkip\":{\"hash\":\"#/\",\"h1\":\"Which recalls do you act on today?\",\"active\":\"main-content\"}}"
+    },
+    {
+      "section": "keyboard flow",
       "name": "queue listbox reachable by Tab",
       "pass": true,
       "detail": ""
@@ -218,6 +224,12 @@
     },
     {
       "section": "keyboard flow",
+      "name": "Space on the listbox confirms the active notice without scrolling the page",
+      "pass": true,
+      "detail": "{\"scrollBeforeSpace\":1132,\"scrollAfterSpace\":1132,\"liveAfterSpace\":\"Rank 1 of 12: DEMO-04, Infusion pumps, Class I. Why-flagged card open.\"}"
+    },
+    {
+      "section": "keyboard flow",
       "name": "typing in search filters to 2 notices",
       "pass": true,
       "detail": ""
@@ -233,6 +245,18 @@
       "name": "select filter changes by keyboard",
       "pass": true,
       "detail": "unreviewed"
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "\"Open the top notice\" opens rank 1 and moves focus to the why-flagged heading",
+      "pass": true,
+      "detail": "{\"active\":\"notice-detail-title\",\"title\":\"Infusion pumps\",\"selected\":\"queue-option-DEMO-04\"}"
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "\"See the held-back test\" opens The Test with the exact headline claim",
+      "pass": true,
+      "detail": "{\"hash\":\"#/test\",\"h1\":\"Reading the notice misses 22% fewer dangerous recalls than going by product type, about a month before FDA's grade.\"}"
     },
     {
       "section": "hero + detail interactions",
@@ -563,6 +587,30 @@
       "name": "Test page shows 269 and 1,523 workload cells",
       "pass": true,
       "detail": ""
+    },
+    {
+      "section": "skip link",
+      "name": "skip link Enter on / focuses main and keeps the route",
+      "pass": true,
+      "detail": "{\"before\":{\"hash\":\"#/\",\"h1\":\"Which recalls do you act on today?\",\"active\":\"Skip to main content\"},\"after\":{\"hash\":\"#/\",\"h1\":\"Which recalls do you act on today?\",\"active\":\"main-content\",\"notFound\":false}}"
+    },
+    {
+      "section": "skip link",
+      "name": "skip link Enter on /test focuses main and keeps the route",
+      "pass": true,
+      "detail": "{\"before\":{\"hash\":\"#/test\",\"h1\":\"Reading the notice misses 22% fewer dangerous recalls than going by product type, about a month before FDA's grade.\",\"active\":\"Skip to main content\"},\"after\":{\"hash\":\"#/test\",\"h1\":\"Reading the notice misses 22% fewer dangerous recalls than going by product type, about a month before FDA's grade.\",\"active\":\"main-content\",\"notFound\":false}}"
+    },
+    {
+      "section": "skip link",
+      "name": "skip link Enter on /ablation focuses main and keeps the route",
+      "pass": true,
+      "detail": "{\"before\":{\"hash\":\"#/ablation\",\"h1\":\"Counting alone nearly matched the blend. We show it anyway.\",\"active\":\"Skip to main content\"},\"after\":{\"hash\":\"#/ablation\",\"h1\":\"Counting alone nearly matched the blend. We show it anyway.\",\"active\":\"main-content\",\"notFound\":false}}"
+    },
+    {
+      "section": "skip link",
+      "name": "skip link Enter on /workflow focuses main and keeps the route",
+      "pass": true,
+      "detail": "{\"before\":{\"hash\":\"#/workflow\",\"h1\":\"A person reviews the queue. The limits are written down.\",\"active\":\"Skip to main content\"},\"after\":{\"hash\":\"#/workflow\",\"h1\":\"A person reviews the queue. The limits are written down.\",\"active\":\"main-content\",\"notFound\":false}}"
     },
     {
       "section": "mobile @375",

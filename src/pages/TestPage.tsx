@@ -6,7 +6,7 @@ import {
   WorkloadGrid,
 } from '../components/Charts';
 import { FACTS } from '../data/facts';
-import { MISSED_METHOD_ROWS, PROOF, priorityQuota, standardQuota } from '../lib/proof';
+import { MISSED_METHOD_ROWS, PROOF, notMissed, priorityQuota, standardQuota } from '../lib/proof';
 
 const n = (value: number) => value.toLocaleString('en-US');
 
@@ -123,7 +123,7 @@ export function TestPage() {
                       <span className="data-table__sub">Notice reader + word counting + past rates</span>
                     </th>
                     <td>{FACTS.missedClassI.blend}</td>
-                    <td>{classI - FACTS.missedClassI.blend}</td>
+                    <td>{notMissed(FACTS.missedClassI.blend)}</td>
                     <td>{classI}</td>
                     <td>
                       {PROOF.fewerMissedVsHistory} fewer missed (
@@ -136,7 +136,7 @@ export function TestPage() {
                       <span className="data-table__sub">Warning and outcome words only</span>
                     </th>
                     <td>{FACTS.missedClassI.counting}</td>
-                    <td>{classI - FACTS.missedClassI.counting}</td>
+                    <td>{notMissed(FACTS.missedClassI.counting)}</td>
                     <td>{classI}</td>
                     <td>
                       {FACTS.missedClassI.productTypeHistory - FACTS.missedClassI.counting} fewer
@@ -149,7 +149,7 @@ export function TestPage() {
                       <span className="data-table__sub">Best simple rule: past Class I rate by product type</span>
                     </th>
                     <td>{FACTS.missedClassI.productTypeHistory}</td>
-                    <td>{classI - FACTS.missedClassI.productTypeHistory}</td>
+                    <td>{notMissed(FACTS.missedClassI.productTypeHistory)}</td>
                     <td>{classI}</td>
                     <td>Baseline for the headline comparison</td>
                   </tr>

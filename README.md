@@ -41,13 +41,13 @@ Requires Node 20+ (built and verified on Node 26) and npm. No environment variab
 ```bash
 npm install
 npm run dev        # http://127.0.0.1:5189
-npm test           # Vitest: 6 files, 101 tests
+npm test           # Vitest: 6 files, 102 tests
 npm run typecheck  # tsc --noEmit
 npm run build      # typecheck + Vite production build into dist/
 npm run preview    # serves dist/ at http://127.0.0.1:4283
 ```
 
-Verified at freeze: `tsc --noEmit` clean, **101 tests passed in 6 files**, `vite build` succeeds (JS 353 KB / 105 KB gzip, CSS 53 KB / 10 KB gzip, fonts bundled locally via `@fontsource`), production build is about 908 KB on disk.
+Verified at freeze: `tsc --noEmit` clean, **102 tests passed in 6 files**, `vite build` succeeds (JS 353 KB / 105 KB gzip, CSS 53 KB / 10 KB gzip, fonts bundled locally via `@fontsource`), production build is about 908 KB on disk.
 
 ### Browser QA and asset scripts
 
@@ -55,7 +55,7 @@ These scripts use `playwright-core` with the Chromium headless shell already in 
 
 ```bash
 npm run preview                    # terminal 1: serves dist/ on 127.0.0.1:4283
-npm run qa:browser                 # terminal 2: 114 browser checks -> docs/qa/browser-qa-results.json + docs/qa/sample-export.csv
+npm run qa:browser                 # terminal 2: 122 browser checks -> docs/qa/browser-qa-results.json + docs/qa/sample-export.csv
 npm run capture                    # 15 screenshots -> submission/screenshots/ and 6 GIF frames -> screenshots/_tmp/
 npm run gif                        # submission/demo-queue.gif from the captured frames
 npm run thumbnail                  # submission/thumbnail.png (1536x1024) from design/thumbnail.html
@@ -77,7 +77,7 @@ src/
   pages/                        TodayQueuePage, TestPage, AblationPage, WorkflowPage, NotFoundPage
   styles/                       base.css, queue.css, evidence.css
   test/                         setup + shared render helper
-  **/*.test.ts(x)               101 tests
+  **/*.test.ts(x)               102 tests
 docs/                           FACT_CARD.md, QA_LOG.md, CLAIM_AUDIT.md, qa/
 design/thumbnail.html           editorial poster source for the 1536x1024 thumbnail
 scripts/                        capture.mjs, browser-qa.mjs, make-gif.mjs, make-thumbnail.mjs
@@ -93,9 +93,9 @@ Recall Queue relies on the verified evaluation recorded in `docs/FACT_CARD.md`, 
 
 ## Design and accessibility notes
 
-- Direction: "morning-desk bulletin" — paper `#f3efe6`, surface `#fbf9f4`, ink `#16191d`, danger `#b3261e`, blend teal `#0d5c63`, counting slate `#56688a`, history bronze `#7a5e33`. Newsreader for display, Public Sans for UI, IBM Plex Mono for labels. Squared corners, hairline rules, no drop shadows or decorative gradients. The only gradient is the striped meter segment on the why-flagged card, which encodes score contribution.
+- Direction: "morning-desk bulletin" — paper `#f3efe6`, surface `#fbf9f4`, ink `#16191d`, danger `#b3261e`, blend teal `#0d5c63`, counting slate `#56688a`, history bronze `#7a5e33`. Newsreader for display, Public Sans for UI, IBM Plex Mono for labels. Squared corners, hairline rules, no drop shadows or decorative gradients. The only gradient is the striped amber segment of the queue progress meter, which marks escalated notices.
 - The same colors follow the same roles on every page and chart; color is never the only cue (Class labels are written, meter segments are numbered and listed, reviewed/escalated states carry text labels).
-- Queue is an `aria-activedescendant` listbox: arrow keys, Home, End, PageUp/PageDown move; Enter/Space opens. Every chart has an adjacent data table or text equivalent. `prefers-reduced-motion` disables transitions. A skip link precedes the header.
+- Queue is an `aria-activedescendant` listbox: arrow keys, Home, End, and PageUp/PageDown move and open the active notice; Enter/Space confirm it without scrolling the page. Every chart has an adjacent data table or text equivalent. `prefers-reduced-motion` disables transitions. A skip link precedes the header and moves focus to the main content without changing the hash route.
 - Charts show all comparisons ("ours first" in tables and bars, lower is better), denominators, and baselines in the same sentence or visual.
 
 ## Limitations
@@ -118,4 +118,4 @@ After deploying, open `/`, `/#/test`, `/#/ablation`, `/#/workflow`, and `/#/?not
 
 ## License
 
-No license has been chosen for this repository. Third-party credit: React, React Router, Vite, TypeScript, Vitest, Testing Library, jsdom, and playwright-core (MIT); Newsreader, Public Sans, and IBM Plex Mono via `@fontsource` (SIL Open Font License 1.1). Data credit as above (CC0 Hugging Face copy of openFDA; openFDA terms apply to the underlying data).
+No license has been chosen for this repository. Third-party credit: React, React Router, Vite, Vitest, Testing Library, and jsdom (MIT); TypeScript and playwright-core (Apache-2.0); Newsreader, Public Sans, and IBM Plex Mono via `@fontsource` (SIL Open Font License 1.1). Data credit as above (CC0 Hugging Face copy of openFDA; openFDA terms apply to the underlying data).

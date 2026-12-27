@@ -1,4 +1,3 @@
-import { FACTS } from '../data/facts';
 import {
   STATUS_LABELS,
   statusOf,
@@ -95,4 +94,3 @@ export function exportSummary(shown: number, total: number): string {
   return `Export ${shown} filtered ${notices} (CSV)`;
 }
 
-export const FACT_REMINDER = FACTS.headlineClaim;
