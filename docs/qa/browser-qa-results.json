@@ -1,0 +1,694 @@
+{
+  "base": "http://127.0.0.1:4283",
+  "ranAt": "2026-12-27T04:39:17.676Z",
+  "total": 114,
+  "passed": 114,
+  "failed": 0,
+  "consoleIssues": [],
+  "results": [
+    {
+      "section": "routes @1440",
+      "name": "/ title",
+      "pass": true,
+      "detail": "Today's Queue — Recall Queue"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0px"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ exactly one h1",
+      "pass": true,
+      "detail": "h1s 1"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ every control has a name",
+      "pass": true,
+      "detail": "0 unnamed"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ decorative svgs hidden",
+      "pass": true,
+      "detail": "0 bad"
+    },
+    {
+      "section": "routes @1440",
+      "name": "fonts loaded (Newsreader + Public Sans + IBM Plex Mono)",
+      "pass": true,
+      "detail": "[\"Newsreader Variable\",\"Public Sans Variable\",\"IBM Plex Mono\"]"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/test title",
+      "pass": true,
+      "detail": "The Test — Recall Queue"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/test no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0px"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/test exactly one h1",
+      "pass": true,
+      "detail": "h1s 1"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/test every control has a name",
+      "pass": true,
+      "detail": "0 unnamed"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/test decorative svgs hidden",
+      "pass": true,
+      "detail": "0 bad"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ablation title",
+      "pass": true,
+      "detail": "The Ablation — Recall Queue"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ablation no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0px"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ablation exactly one h1",
+      "pass": true,
+      "detail": "h1s 1"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ablation every control has a name",
+      "pass": true,
+      "detail": "0 unnamed"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/ablation decorative svgs hidden",
+      "pass": true,
+      "detail": "0 bad"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/workflow title",
+      "pass": true,
+      "detail": "Workflow & Limits — Recall Queue"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/workflow no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0px"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/workflow exactly one h1",
+      "pass": true,
+      "detail": "h1s 1"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/workflow every control has a name",
+      "pass": true,
+      "detail": "0 unnamed"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/workflow decorative svgs hidden",
+      "pass": true,
+      "detail": "0 bad"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/not-a-page title",
+      "pass": true,
+      "detail": "Page not found — Recall Queue"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/not-a-page no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0px"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/not-a-page exactly one h1",
+      "pass": true,
+      "detail": "h1s 1"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/not-a-page every control has a name",
+      "pass": true,
+      "detail": "0 unnamed"
+    },
+    {
+      "section": "routes @1440",
+      "name": "/not-a-page decorative svgs hidden",
+      "pass": true,
+      "detail": "0 bad"
+    },
+    {
+      "section": "keyboard flow",
+      "name": "first Tab lands on skip link with visible focus",
+      "pass": true,
+      "detail": "{\"text\":\"Skip to main content\",\"outline\":\"solid\",\"width\":\"3px\"}"
+    },
+    {
+      "section": "keyboard flow",
+      "name": "queue listbox reachable by Tab",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "keyboard flow",
+      "name": "listbox shows visible focus ring",
+      "pass": true,
+      "detail": "{\"outline\":\"solid\",\"width\":\"3px\",\"color\":\"rgb(13, 92, 99)\"}"
+    },
+    {
+      "section": "keyboard flow",
+      "name": "ArrowDown opens rank 2 (Ventilators)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "keyboard flow",
+      "name": "aria-activedescendant follows selection",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "keyboard flow",
+      "name": "screen-reader status announces the new selection",
+      "pass": true,
+      "detail": "Rank 2 of 12: DEMO-09, Ventilators, Class I. Why-flagged card open."
+    },
+    {
+      "section": "keyboard flow",
+      "name": "End opens rank 12 (MRI systems)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "keyboard flow",
+      "name": "active row stays in viewport while arrowing",
+      "pass": true,
+      "detail": "{\"listboxBox\":{\"x\":140,\"y\":-587.5,\"width\":603.125,\"height\":1488.6875},\"detailBox\":{\"x\":765.125,\"y\":78,\"width\":534.859375,\"height\":804}}"
+    },
+    {
+      "section": "keyboard flow",
+      "name": "Home returns to rank 1 (Infusion pumps)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "keyboard flow",
+      "name": "typing in search filters to 2 notices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "keyboard flow",
+      "name": "search result detail opens first match (Syringe pumps)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "keyboard flow",
+      "name": "select filter changes by keyboard",
+      "pass": true,
+      "detail": "unreviewed"
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "hero toggle -> arrival order shows 12 slots",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "arrival caption names positions 4 and 7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "hero toggle -> queue order shows 2 priority tickets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "hero queue order shows 10 standard slips",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "hero ticket opens Ventilators card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "hero ticket moves focus to the why-flagged heading",
+      "pass": true,
+      "detail": "{\"id\":\"notice-detail-title\",\"title\":\"Ventilators\"}"
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "hero ticket scrolls the detail card into view",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "Previous notice moves to rank 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "hero + detail interactions",
+      "name": "Previous disabled at rank 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "Mark reviewed updates progress",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "Mark reviewed keeps focus on primary action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "status live region announces action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "Escalate updates counts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "window filter shows 7 notices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "selected notice stays selected after filtering",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "escalated tag appears in row and card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "reload keeps progress",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "reload keeps filter",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "reload keeps selection",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "reload keeps escalated state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "Reviewed filter shows only DEMO-04",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "seeded 11 of 12 shows one unreviewed notice (DEMO-12)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "handling last notice shows empty state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "focus moves to the empty-state heading",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "completed state announces queue cleared",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "progress shows 12 of 12 handled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "clear filters from empty state restores 12 rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "completed message stays visible after clearing filters",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "reset review clears progress",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "review + persistence",
+      "name": "reset review hides the reset button",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "empty state + search",
+      "name": "no-match search shows designed empty state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "empty state + search",
+      "name": "export disabled when nothing is in view",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "empty state + search",
+      "name": "active filters describe the search",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "empty state + search",
+      "name": "meta Clear filters restores list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "CSV export download",
+      "name": "download filename matches date pattern",
+      "pass": true,
+      "detail": "recall-queue-illustrative-2026-12-26.csv"
+    },
+    {
+      "section": "CSV export download",
+      "name": "CSV has header + 12 rows",
+      "pass": true,
+      "detail": "lines 13"
+    },
+    {
+      "section": "CSV export download",
+      "name": "CSV header starts with queue_rank,notice_id,evidence_label",
+      "pass": true,
+      "detail": "queue_rank,notice_id,evidence_label,priority,product_categor"
+    },
+    {
+      "section": "CSV export download",
+      "name": "CSV marks every row illustrative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "CSV export download",
+      "name": "CSV first row is rank 1 DEMO-04",
+      "pass": true,
+      "detail": "1,DEMO-04,ILLUSTRATIVE - not a real recall notice,priority ("
+    },
+    {
+      "section": "CSV export download",
+      "name": "CSV has export timestamp column",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "CSV export download",
+      "name": "filtered export has header + 2 rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "deep link + corrupt session",
+      "name": "deep link ?notice=DEMO-09 opens Ventilators",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "deep link + corrupt session",
+      "name": "corrupt saved session falls back to rank 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "navigation",
+      "name": "nav link -> The Test",
+      "pass": true,
+      "detail": "http://127.0.0.1:4283/#/test Reading the notice misses 22% fewer dangerous recalls than going by product type, about a month before FDA's grade."
+    },
+    {
+      "section": "navigation",
+      "name": "nav link -> The Test scrolls to top",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "navigation",
+      "name": "nav link -> The Ablation",
+      "pass": true,
+      "detail": "http://127.0.0.1:4283/#/ablation Counting alone nearly matched the blend. We show it anyway."
+    },
+    {
+      "section": "navigation",
+      "name": "nav link -> The Ablation scrolls to top",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "navigation",
+      "name": "nav link -> Workflow & Limits",
+      "pass": true,
+      "detail": "http://127.0.0.1:4283/#/workflow A person reviews the queue. The limits are written down."
+    },
+    {
+      "section": "navigation",
+      "name": "nav link -> Workflow & Limits scrolls to top",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "navigation",
+      "name": "nav link -> Today's Queue",
+      "pass": true,
+      "detail": "http://127.0.0.1:4283/#/ Which recalls do you act on today?"
+    },
+    {
+      "section": "navigation",
+      "name": "nav link -> Today's Queue scrolls to top",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "navigation",
+      "name": "footer link navigates to The Test",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "navigation",
+      "name": "404 card navigates back to the queue",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "navigation",
+      "name": "Finding 1 table has 3 method rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "navigation",
+      "name": "Test page shows 269 and 1,523 workload cells",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "/ no horizontal scroll at 375px",
+      "pass": true,
+      "detail": "overflow 0; "
+    },
+    {
+      "section": "mobile @375",
+      "name": "/ has one h1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile fold has h1, 90 vs 116 stat, baseline caption, primary CTA",
+      "pass": true,
+      "detail": "{\"h1\":true,\"stat\":true,\"caption\":true,\"cta\":true}"
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile controls are at least 38px tall",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "section": "mobile @375",
+      "name": "/test no horizontal scroll at 375px",
+      "pass": true,
+      "detail": "overflow 0; TABLE.data-table, CAPTION., THEAD., TR., TH."
+    },
+    {
+      "section": "mobile @375",
+      "name": "/test has one h1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "/ablation no horizontal scroll at 375px",
+      "pass": true,
+      "detail": "overflow 0; TABLE.data-table, CAPTION., THEAD., TR., TH."
+    },
+    {
+      "section": "mobile @375",
+      "name": "/ablation has one h1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "/workflow no horizontal scroll at 375px",
+      "pass": true,
+      "detail": "overflow 0; "
+    },
+    {
+      "section": "mobile @375",
+      "name": "/workflow has one h1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile tap opens the why-flagged card and scrolls it into view",
+      "pass": true,
+      "detail": "{\"top\":84,\"title\":\"Ventilators\"}"
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile Mark reviewed updates state and keeps focus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile progress updated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile empty state after Escalated filter",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile empty state fits without horizontal overflow",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"width\":343}"
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile clear filters restores 12 rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile hero arrival toggle works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile tray slips stay inside the panel",
+      "pass": true,
+      "detail": "{\"trayWidth\":343,\"minSlip\":24,\"overflow\":0}"
+    },
+    {
+      "section": "mobile @375",
+      "name": "mobile bar labels are not clipped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "reduced motion",
+      "name": "reduced motion collapses animation and transition durations",
+      "pass": true,
+      "detail": "{\"view\":\"1e-06s\",\"btn\":\"1e-06s\"}"
+    },
+    {
+      "section": "console",
+      "name": "no browser console errors or page errors",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
